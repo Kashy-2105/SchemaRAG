@@ -332,12 +332,3 @@ Full technical deliberations and trade-offs are documented in [`NOTES.md`](./NOT
    PostgreSQL does not automatically index foreign keys. Automated schema audits ensure indexes exist on joined columns to prevent table locks and slow joins under LLM load.
 
 ---
-
-## 👤 Author
-
-**Santiago Andrés Aragón Guzmán**  
-*Backend Developer (Oracle PL/SQL) transitioning to AI Engineering.*  
-
-- 💼 **LinkedIn:** [linkedin.com/in/santiagoaragonguzman](https://www.linkedin.com/in/santiagoaragonguzman)  
-- 🐙 **GitHub:** [@andresaragon](https://github.com/andresaragon)  
-- 📧 **Email:** [santiagoaragon.sistemas@gmail.com](mailto:santiagoaragon.sistemas@gmail.com)
