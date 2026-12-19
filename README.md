@@ -1,16 +1,5 @@
 # Text-to-SQL Assistant with Schema RAG & AST Safety Guardrails
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![PostgreSQL 16](https://img.shields.io/badge/Target-PostgreSQL%2016-336791?logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
-[![Oracle 23c Free](https://img.shields.io/badge/Target-Oracle%2023c%20Free-F80000?logo=oracle&logoColor=white)](#run-against-oracle)
-[![sqlglot AST](https://img.shields.io/badge/Security-sqlglot%20AST%20Parser-FF6F00)](https://github.com/tobymao/sqlglot)
-[![Tests: 1085 passed](https://img.shields.io/badge/Tests-1085%20passed-success?logo=pytest&logoColor=white)](#-test-suite)
-[![CI](https://github.com/andresaragon/text-to-sql-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/andresaragon/text-to-sql-rag/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-> **[🇪🇸 Leer versión en Español](README.es.md)**
-
 An enterprise-grade Text-to-SQL engine that translates natural language business queries into secure, syntactically verified, and performant SQL queries targeting **PostgreSQL 16** and **Oracle Database 23c**.
 
 Built by a **Senior Database Engineer (5+ years in Oracle PL/SQL & PostgreSQL)** to bridge core relational database rigor with modern **AI Engineering (Schema-Pruned RAG, Local LLMs, and AST Security Guardrails)**.
@@ -317,18 +306,5 @@ curl -X POST "http://localhost:8000/query" \
 | Valid in-domain question, cold (p50, 9 runs) | 1188 ms | 1122 ms — unchanged; about 98 % of the time is the LLM |
 
 > Measured on a laptop with an RTX 4060 (8 GB VRAM) under WSL2, not on a server. These numbers come from that single run; the report has the full environment and the rest of the results.
-
----
-
-## 📈 Production Scaling Blueprint (Insights from 5+ Years in DBs)
-
-Full technical deliberations and trade-offs are documented in [`NOTES.md`](./NOTES.md). When transitioning this architecture to 100+ table schemas:
-
-1. **Foreign Key Graph Retrieval (Structural + Semantic Hybrid):**
-   Pure semantic similarity fails when queries require multi-hop joins across tables with unrelated names. A production RAG system must query `information_schema.key_column_usage` to traverse the foreign-key graph and inject the explicit join path (`invoices.customer_id → customers.customer_id`) into the prompt.
-2. **`EXPLAIN ANALYZE` Cost Validation:**
-   LLMs generate plausible text, not optimal execution plans. Integrating an automated `EXPLAIN (FORMAT JSON)` pre-flight step allows rejecting queries whose estimated cost exceeds a strict budget before actual execution.
-3. **FK Index Enforcement:**
-   PostgreSQL does not automatically index foreign keys. Automated schema audits ensure indexes exist on joined columns to prevent table locks and slow joins under LLM load.
 
 ---
